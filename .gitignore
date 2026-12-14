@@ -1,0 +1,25 @@
+# Build & Publish Outputs
+bin/
+obj/
+dist/
+dist_*/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Logs & Debug Symbols
+*.log
+*.pdb
+*.cache
+
+# OS Generated
+Thumbs.db
+Desktop.ini
+.DS_Store

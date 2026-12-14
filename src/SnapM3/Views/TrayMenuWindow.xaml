@@ -1,0 +1,180 @@
+<Window x:Class="SnapM3.Views.TrayMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Snip Tray Menu"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        SizeToContent="WidthAndHeight"
+        FocusVisualStyle="{x:Null}"
+        Deactivated="OnMenuDeactivated"
+        PreviewKeyDown="OnMenuPreviewKeyDown">
+
+    <Window.Resources>
+        <Style x:Key="M3MenuItemButton" TargetType="Button">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceBrush}"/>
+            <Setter Property="FontFamily" Value="{StaticResource M3FontFamily}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ItemBg"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="9"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Border x:Name="StateLayer" CornerRadius="9" Background="Transparent"/>
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Stretch"
+                                                  VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="StateLayer" Property="Background" Value="{DynamicResource M3StateHoverOnSurface}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="StateLayer" Property="Background" Value="{DynamicResource M3StatePressOnSurface}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="M3DangerMenuItemButton" TargetType="Button" BasedOn="{StaticResource M3MenuItemButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ItemBg"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="9"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Stretch"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource M3ErrorContainerBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource M3OnErrorContainerBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource M3ErrorBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource M3OnErrorBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="14">
+        <Border x:Name="MenuCard"
+                Opacity="0"
+                Background="{DynamicResource M3SurfaceContainerLowestBrush}"
+                BorderBrush="{DynamicResource M3OutlineVariantBrush}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="6"
+                MinWidth="218"
+                RenderTransformOrigin="0.5,1">
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="MenuSlideTransform" Y="4"/>
+            </Border.RenderTransform>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="22" ShadowDepth="5" Opacity="0.24" Color="Black"/>
+            </Border.Effect>
+
+            <StackPanel>
+                <!-- Action 1: Capture Now -->
+                <Button Style="{StaticResource M3MenuItemButton}"
+                        Click="OnCaptureClick">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Path Grid.Column="0"
+                              Data="{StaticResource IconCrop}"
+                              Fill="{DynamicResource M3PrimaryBrush}"
+                              Width="15" Height="15"
+                              Stretch="Uniform"
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+                        <TextBlock Grid.Column="1"
+                                   Text="立即框选截图"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,14,0"/>
+                        <Border x:Name="HotkeyBadge"
+                                Grid.Column="2"
+                                Background="{DynamicResource M3SurfaceContainerLowestBrush}"
+                                BorderBrush="{DynamicResource M3SurfaceContainerHighestBrush}"
+                                BorderThickness="1,1,1,1.5"
+                                CornerRadius="6"
+                                Height="21"
+                                Padding="7,0"
+                                VerticalAlignment="Center">
+                            <TextBlock x:Name="HotkeyText"
+                                       Text="F24"
+                                       FontSize="11"
+                                       FontWeight="Medium"
+                                       Foreground="{DynamicResource M3OnSurfaceVariantBrush}"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Button>
+
+                <!-- Action 2: Open Main Window -->
+                <Button Style="{StaticResource M3MenuItemButton}"
+                        Margin="0,2,0,0"
+                        Click="OnOpenMainClick">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="{StaticResource IconWindow}"
+                              Fill="{DynamicResource M3OnSurfaceVariantBrush}"
+                              Width="15" Height="15"
+                              Stretch="Uniform"
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+                        <TextBlock Text="打开主界面"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Border Height="1"
+                        Margin="8,5"
+                        Background="{DynamicResource M3OutlineVariantBrush}"
+                        Opacity="0.65"/>
+
+                <!-- Action 3: Exit -->
+                <Button Style="{StaticResource M3DangerMenuItemButton}"
+                        Click="OnExitClick">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="{StaticResource IconPower}"
+                              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                              Opacity="0.82"
+                              Width="15" Height="15"
+                              Stretch="Uniform"
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+                        <TextBlock Text="退出 Snip"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
