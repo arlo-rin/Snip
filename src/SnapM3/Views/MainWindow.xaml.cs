@@ -160,11 +160,35 @@ public partial class MainWindow : Window
 
     private void OnNavChanged(object sender, RoutedEventArgs e)
     {
-        if (HomePage is null || AppearancePage is null || SettingsPage is null) return;
+        if (HomePage is null || AppearancePage is null || SettingsPage is null || AboutPage is null) return;
 
         HomePage.Visibility = NavHome.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         AppearancePage.Visibility = NavAppearance.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         SettingsPage.Visibility = NavSettings.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        AboutPage.Visibility = NavAbout.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OnOpenGitHubClick(object sender, RoutedEventArgs e)
+    {
+        OpenGitHubRepo();
+    }
+
+    private void OnGitHubUrlClick(object sender, MouseButtonEventArgs e)
+    {
+        OpenGitHubRepo();
+    }
+
+    private void OpenGitHubRepo()
+    {
+        const string repoUrl = "https://github.com/arlo-rin/Snip";
+        try
+        {
+            Process.Start(new ProcessStartInfo(repoUrl) { UseShellExecute = true });
+        }
+        catch
+        {
+            ShowSnackbar("无法打开浏览器，请手动访问 GitHub 仓库");
+        }
     }
 
     private void OnHotkeyRecordingStateChanged(object? sender, bool isRecording)
