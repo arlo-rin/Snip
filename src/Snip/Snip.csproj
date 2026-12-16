@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Snip.ico</ApplicationIcon>
+    <AssemblyName>Snip</AssemblyName>
+    <RootNamespace>Snip</RootNamespace>
+    <Version>1.1.0</Version>
+    <Product>Snip</Product>
+    <Description>Material Design 3 风格的 Windows 全局快捷框选截图工具</Description>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Snip.ico" />
+    <Resource Include="Assets\Snip.png" />
+  </ItemGroup>
+
+</Project>
